@@ -1,6 +1,6 @@
 # Session handoff
 
-_Last updated 2026-10-20 (third session). Read this first, then CLAUDE.md. Replace it at the end of each session._
+_Last updated 2026-10-20 (third session). Read this first, then AGENTS.md. Replace it at the end of each session._
 
 ## Where things stand
 
@@ -91,7 +91,7 @@ From the second Codex pass. Revisit if the writer meets them:
 - **Stacked PRs:** fix each layer's review findings on that layer's branch, then rebase the next onto it. Merge bottom up, and retarget each PR onto `main` before merging it.
 - **Every review lane found real defects again**, in all five PRs. Reviewers were also wrong at least once: GLM claimed foreign-key cascades never fire, but better-sqlite3 enables `foreign_keys` by default.
 
-## What the previous session taught (also proposed for CLAUDE.md)
+## What the previous session taught (also proposed for AGENTS.md)
 
 - **Review before merge.** #94–#98 were merged unreviewed. The review afterwards found six real defects, three of them introduced by that work. Every review lane since has found real problems: favourites (two), screen context (six), prose-only (three), suspect replies (several).
 - **A mutation check must remove only the behaviour.** Stashing files to an older commit crashed the app, so every journey "failed" and proved nothing. Disable the one behaviour, for example with `false &&`, and confirm the unrelated journeys still pass.

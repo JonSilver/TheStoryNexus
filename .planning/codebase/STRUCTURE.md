@@ -195,7 +195,7 @@ TheStoryNexus/
 ├── package.json                     # Project dependencies
 ├── tailwind.config.js               # Tailwind CSS config
 ├── postcss.config.js                # PostCSS config
-└── CLAUDE.md                        # Claude development instructions
+└── AGENTS.md                        # Agent development instructions
 ```
 
 ## Directory Purposes
