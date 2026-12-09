@@ -9,7 +9,7 @@ This file provides guidance to coding agents when working with code in this repo
 - Always prioritise code quality, maintainability, and performance.
 - Omit meaningless time & effort estimates from all plans.
 - Apart from useful examples or data/type structures, plans shouldn't include code.
-- NEVER hand-verify UI behaviour with ad-hoc browser driving. Behavioural coverage lives in the Playwright E2E suite (`e2e/`) — extend it instead. Every user-facing control must deliver the outcome its label promises, and the test asserts that outcome, not that machinery ran.
+- Never hand-verify UI behaviour with ad-hoc browser driving. Behavioural coverage lives in the Playwright E2E suite (`e2e/`) — extend it instead. Every user-facing control must deliver the outcome its label promises, and the test asserts that outcome, not that machinery ran.
 - Verification against live data is forbidden. E2E runs hermetically on its own temp database; anything manual uses a scratch story, never the user's stories.
 
 ## Engineering SOPs (distilled from the v2 build's failures)
@@ -67,7 +67,7 @@ Production serves the built client from `dist/client/` on a single port. Docker:
 
 ### Stack
 
-**Backend**: Express v5, better-sqlite3 + Drizzle ORM, Zod validation, Multer uploads. ALL AI provider access is server-side (`server/services/ai/providers.ts`): OpenAI, Gemini, OpenRouter, Local (Ollama/LM Studio OpenAI-compatible). Keys never reach the client.
+**Backend**: Express v5, better-sqlite3 + Drizzle ORM, Zod validation, Multer uploads. All AI provider access is server-side (`server/services/ai/providers.ts`): OpenAI, Gemini, OpenRouter, Local (Ollama/LM Studio OpenAI-compatible). Keys never reach the client.
 
 **Frontend**: React 19, Vite, React Router v7, TanStack Query v5, Lexical (lean purpose-built composition in `src/v2/editor/` — NOT the playground), Tailwind + Shadcn UI, react-toastify.
 
@@ -140,7 +140,7 @@ legacy: /v2, /stories, /stories/:id/read, /series/*, /?tool=… redirect; anythi
 - `localStorage` only through `@/utils/storage` (never throws; writes report refusal).
 - Comments extremely sparingly — only for constraints the code can't show.
 - Code volume is not a success metric. Prefer battle-hardened, well-tested, well-maintained libraries over everything else — hand-rolled code and unproven packages included.
-- `crypto.randomUUID` is unavailable in insecure contexts (LAN http) — ALWAYS use `randomUUID` from `@/utils/crypto` for client-side ids.
+- `crypto.randomUUID` is unavailable in insecure contexts (LAN http) — use `randomUUID` from `@/utils/crypto` for client-side ids.
 - better-sqlite3 transactions are synchronous — never async callbacks inside `db.transaction`.
 - Run `npm run knip` after significant refactors and remove genuinely dead code.
 
