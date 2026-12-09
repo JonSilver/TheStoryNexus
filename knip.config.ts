@@ -2,7 +2,7 @@ import type { KnipConfig } from "knip";
 
 const config: KnipConfig = {
     ignoreDependencies: [
-        // Transitive deps of @lexical/react - see CLAUDE.md "Lexical Dependencies"
+        // Transitive deps of @lexical/react - see AGENTS.md "Lexical Dependencies"
         "@lexical/mark",
         "@lexical/utils",
         "@lexical/selection",
